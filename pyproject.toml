@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-payment-router-ml"
+version = "1.0.0"
+description = "Multi-objective payment authorization, FOP ranking, contextual bandit routing, and ONNX low-latency serving engine."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "lightgbm>=4.3",
+    "xgboost>=2.0",
+    "onnx>=1.16",
+    "onnxruntime>=1.18",
+    "onnxmltools>=1.12",
+    "skl2onnx>=1.16",
+    "fastapi>=0.111",
+    "uvicorn>=0.29",
+    "pydantic>=2.7",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

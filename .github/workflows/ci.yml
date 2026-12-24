@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run training pipeline (fast CI size)
+        env:
+          PYTHONPATH: src
+          ROUTER_N_TX: "20000"
+        run: python -m smart_router.train
+      - name: Run test suite
+        env:
+          PYTHONPATH: src
+        run: pytest -v

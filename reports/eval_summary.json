@@ -1,0 +1,191 @@
+{
+  "version": "v20261224_012503",
+  "n_tx": 45000,
+  "splits": {
+    "train": 27000,
+    "val": 6750,
+    "test": 11250
+  },
+  "model_metrics_full_test": {
+    "logreg": {
+      "roc_auc": 0.71716,
+      "pr_auc": 0.87185,
+      "log_loss": 0.51064,
+      "brier": 0.1678,
+      "ece": 0.04936
+    },
+    "lgbm_raw": {
+      "roc_auc": 0.67057,
+      "pr_auc": 0.85338,
+      "log_loss": 0.54421,
+      "brier": 0.18021,
+      "ece": 0.07469
+    },
+    "lgbm_platt": {
+      "roc_auc": 0.67057,
+      "pr_auc": 0.85338,
+      "log_loss": 0.53431,
+      "brier": 0.17684,
+      "ece": 0.05352
+    },
+    "xgb_platt": {
+      "roc_auc": 0.68048,
+      "pr_auc": 0.85765,
+      "log_loss": 0.52976,
+      "brier": 0.17527,
+      "ece": 0.05161
+    }
+  },
+  "stationary_test_metrics": {
+    "roc_auc": 0.6395,
+    "pr_auc": 0.88981,
+    "log_loss": 0.43893,
+    "brier": 0.13633,
+    "ece": 0.01504
+  },
+  "region_slices": {
+    "APAC": {
+      "count": 2483,
+      "roc_auc": 0.63519,
+      "brier": 0.13655,
+      "ece": 0.02347,
+      "actual_auth_rate": 0.8296,
+      "pred_auth_rate": 0.8113
+    },
+    "EU": {
+      "count": 2128,
+      "roc_auc": 0.65863,
+      "brier": 0.14071,
+      "ece": 0.00818,
+      "actual_auth_rate": 0.8214,
+      "pred_auth_rate": 0.8132
+    },
+    "LATAM": {
+      "count": 1358,
+      "roc_auc": 0.61795,
+      "brier": 0.14129,
+      "ece": 0.024,
+      "actual_auth_rate": 0.8262,
+      "pred_auth_rate": 0.8096
+    },
+    "NA": {
+      "count": 2963,
+      "roc_auc": 0.63852,
+      "brier": 0.13071,
+      "ece": 0.01885,
+      "actual_auth_rate": 0.8404,
+      "pred_auth_rate": 0.8239
+    }
+  },
+  "policy_comparison": {
+    "Static Priority": {
+      "auth_rate": 0.73938,
+      "avg_fee_bps": 264.49,
+      "mean_net_value_usd": 80.2074
+    },
+    "Min Fee": {
+      "auth_rate": 0.77166,
+      "avg_fee_bps": 145.58,
+      "mean_net_value_usd": 84.302
+    },
+    "Max Auth Rate": {
+      "auth_rate": 0.73863,
+      "avg_fee_bps": 258.8,
+      "mean_net_value_usd": 80.1355
+    },
+    "Multi-Obj EV (ML)": {
+      "auth_rate": 0.79994,
+      "avg_fee_bps": 171.5,
+      "mean_net_value_usd": 87.8154
+    },
+    "ML + Bandit + CB": {
+      "auth_rate": 0.81436,
+      "avg_fee_bps": 200.52,
+      "mean_net_value_usd": 89.406
+    }
+  },
+  "ev_lift_over_static_usd": 7.608,
+  "offline_policy_eval_dr": {
+    "ips_mean_reward": 87.6118,
+    "snips_mean_reward": 93.2067,
+    "dr_mean_reward": 92.9359,
+    "effective_sample_size": 798.2,
+    "match_rate": 0.0785
+  },
+  "onnx_parity_max_abs_diff": {
+    "auth_lgbm": 1.640931160951098e-07,
+    "cb_lgbm": 1.0595290206999453e-07
+  },
+  "inference_latency_ms": {
+    "p50_ms": 0.041,
+    "p95_ms": 0.061,
+    "p99_ms": 0.104
+  },
+  "drift_report": {
+    "psi_by_feature": {
+      "amount_usd": 0.0005,
+      "log_amount": 0.0005,
+      "hour_sin": 0.0016,
+      "hour_cos": 0.0023,
+      "is_recurring": 0.0,
+      "is_3ds_enabled": 0.0,
+      "customer_tenure_days": 0.0013,
+      "prior_declines_24h": 0.0,
+      "device_risk_score": 0.0011,
+      "psp_fee_bps": 0.0,
+      "psp_fee_fixed_usd": 0.0,
+      "psp_base_latency_ms": 0.0,
+      "rolling_auth_rate_psp_1h": 0.2062,
+      "rolling_auth_rate_issuer_psp_24h": 0.4476,
+      "rolling_auth_rate_fop_region_6h": 0.1317,
+      "rolling_latency_psp_1h": 0.1097
+    },
+    "max_psi": 0.4476,
+    "alerts": [
+      "MODERATE_DRIFT:rolling_auth_rate_psp_1h:psi=0.206",
+      "HIGH_DRIFT:rolling_auth_rate_issuer_psp_24h:psi=0.448",
+      "MODERATE_DRIFT:rolling_auth_rate_fop_region_6h:psi=0.132",
+      "MODERATE_DRIFT:rolling_latency_psp_1h:psi=0.110"
+    ]
+  },
+  "promotion_gate": {
+    "decision": "REJECT",
+    "checks": {
+      "roc_auc": {
+        "value": 0.67057,
+        "threshold": ">= 0.68",
+        "passed": false
+      },
+      "ece": {
+        "value": 0.05352,
+        "threshold": "<= 0.045",
+        "passed": false
+      },
+      "brier": {
+        "value": 0.17684,
+        "threshold": "<= 0.21",
+        "passed": true
+      },
+      "worst_slice_ece": {
+        "value": 0.024,
+        "threshold": "<= 0.08",
+        "passed": true
+      },
+      "ev_lift_over_static": {
+        "value": 7.608,
+        "threshold": ">= 0.015",
+        "passed": true
+      },
+      "onnx_parity": {
+        "value": 1.6e-07,
+        "threshold": "<= 0.0001",
+        "passed": true
+      },
+      "p99_inference_ms": {
+        "value": 0.104,
+        "threshold": "<= 10.0",
+        "passed": true
+      }
+    }
+  }
+}

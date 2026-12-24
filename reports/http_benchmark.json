@@ -1,0 +1,7 @@
+{
+  "n_requests": 300,
+  "http_p50_ms": 3.838,
+  "http_p95_ms": 5.026,
+  "http_p99_ms": 34.437,
+  "rps_single_thread": 218.6
+}

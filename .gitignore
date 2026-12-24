@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+artifacts/*.onnx
+artifacts/*.json
+artifacts/data/
+*.egg-info/
+.DS_Store
